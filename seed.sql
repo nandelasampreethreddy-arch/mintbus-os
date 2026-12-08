@@ -1,0 +1,26 @@
+-- Roster imported from the supplied GentixScience team chart. Accounts remain inactive until provisioned.
+insert into public.member_profiles(employee_id,full_name,designation,access_role,hod_teams,primary_team,secondary_team,date_of_birth,active) values
+('GTX-01','Atharv A. Tiware','Founder','founder','{}',null,null,'2012-01-05',false),
+('GTX-02','Dhruvesh S Chavan','Chief Executive Officer','member','{}',null,null,null,false),
+('GTX-03','Rajat Pandey','Co-Founder, Admin','admin','{}',null,null,null,false),
+('GTX-04','Yash Raj','Chief Operating Officer, HOD of Web Development, HOD Website (mintbugos.in)','hod','{"Web Services & Cloud"}','Web Services & Cloud',null,null,false),
+('GTX-05','Abhay Kushwaha','Technical Program Manager, HOD of Project, HOD Default App, Admin','hod','{"Default Applications"}','Default Applications',null,'2011-11-30',false),
+('GTX-06','Sai Advik','Engineering Manager, Machine Learning, HOD of AI & ML','hod','{"AI Integration"}','AI Integration',null,'2011-01-03',false),
+('GTX-07','Atharv','Head of Research, Music Player Developer','hod','{"Research & Innovation"}','Research & Innovation','Default Applications','2012-11-15',false),
+('GTX-08','Nandela Sampreeth Reddy','UI Designer, HOD Hiring & Recruiting, HOD Contact Team, HR Manager, Documentation Manager','hod','{"Documentation"}','UI/UX Design','Documentation','2013-05-05',false),
+('GTX-09','Aniket','UX Design Manager, HOD UI & UX Designing','hod','{"UI/UX Design"}','UI/UX Design',null,null,false),
+('GTX-10','Ashwin','Software Engineering Manager, HOD Coding Department, Admin','admin','{}',null,null,null,false),
+('GTX-11','Pique Media','Head of Marketing','member','{}',null,null,null,false),
+('GTX-12','Aditya Saha','Software Engineer, Operating Systems','member','{}','Kernel Development',null,'2014-02-23',false),
+('GTX-13','Anmol Tiwari','Machine Learning Engineer, AI Application Developer','member','{}','AI Integration',null,null,false),
+('GTX-14','Chaitanya Mahendra Yendhe','Systems Software Engineer, Drivers, HOD Mechanical Group','member','{}','Driver Development',null,null,false),
+('GTX-15','Delvin Antony Cabral','Software Engineer, 3D Designing Software','member','{}','Desktop Environment',null,null,false),
+('GTX-16','Muhammed Rasil CM','Game Developer, Browser Game Developer','member','{}','Default Applications',null,'2012-03-10',false),
+('GTX-17','Kaushik Patel','Software Engineer','member','{}',null,null,'2011-06-08',false),
+('GTX-18','Kishore Kumar','Software Engineer','member','{}',null,null,null,false),
+('GTX-19','Bimwit Ghosh','Software Engineer','member','{}',null,null,'2012-01-15',false),
+('GTX-20','Chetan Mulagi','Software Engineer, Programming Team','member','{}',null,null,'2009-07-03',false),
+('GTX-21','Sriram Naidu','Software Engineer, Coder','member','{}',null,null,null,false),
+('GTX-22','Akshan','UI & UX Department, Head of Boot Animations Team, Admin','admin','{}','UI/UX Design','Desktop Environment','2012-06-17',false),
+('GTX-23','Sandeep Kumar','Application Developer','member','{}','Default Applications',null,null,false)
+on conflict(employee_id) do update set full_name=excluded.full_name,designation=excluded.designation,access_role=excluded.access_role,hod_teams=excluded.hod_teams,primary_team=excluded.primary_team,secondary_team=excluded.secondary_team,date_of_birth=excluded.date_of_birth;
